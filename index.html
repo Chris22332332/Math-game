@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Google Drive</title> <link rel="icon" type="image/x-icon" href="https://ssl.gstatic.com/images/branding/product/1x/drive_2020q4_32dp.png"> <style>
+        body { margin: 0; background: #000; color: #a3ff00; font-family: 'Segoe UI', sans-serif; height: 100vh; display: flex; flex-direction: column; }
+        #nav { background: #111; padding: 10px; display: flex; gap: 10px; border-bottom: 2px solid #333; }
+        input { flex-grow: 1; background: #000; border: 1px solid #a3ff00; color: #fff; padding: 10px; border-radius: 5px; outline: none; }
+        button { background: #a3ff00; border: none; padding: 10px 20px; font-weight: bold; cursor: pointer; border-radius: 5px; }
+        iframe { flex-grow: 1; border: none; background: #fff; }
+        .panic-btn { background: red; color: white; }
+    </style>
+</head>
+<body>
+
+    <div id="nav">
+        <input type="text" id="url-input" placeholder="Enter URL or Search Query (e.g. discord.com)...">
+        <button onclick="loadSite()">GO</button>
+        <button class="panic-btn" onclick="panic()">PANIC</button>
+    </div>
+
+    <iframe id="viewer" src="https://www.bing.com"></iframe>
+
+    <script>
+        function loadSite() {
+            let input = document.getElementById('url-input').value;
+            let viewer = document.getElementById('viewer');
+
+            // If it's not a URL, search it on Bing (Bing is less likely to be blocked than Google)
+            if (!input.includes('.') || input.includes(' ')) {
+                viewer.src = "https://www.bing.com/search?q=" + encodeURIComponent(input);
+            } else {
+                if (!input.startsWith('http')) input = 'https://' + input;
+                // PRO TIP: Use a public proxy prefix if your site is blocked
+                viewer.src = input; 
+            }
+        }
+
+        // PANIC BUTTON: Changes the page to a math tutorial if someone walks by
+        function panic() {
+            window.location.href = "https://www.khanacademy.org/math/algebra";
+        }
+
+        // Press 'Escape' key to panic
+        window.addEventListener('keydown', (e) => {
+            if (e.key === "Escape") panic();
+        });
+    </script>
+</body>
+</html>
